@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <title>Dhani</title>
+</head>
+<body>
+     <!-- Header -->
+        <div id="header"></div>
+
+        <section class=" text-white py-16 text-center">
+            <h1 class="text-4xl font-bold text-orange-600">Contact Us</h1>
+            <p class="mt-2 text-lg text-orange-500">We are here to help you 24×7</p>
+        </section>
+
+        <section class="bg-green-50 py-16 text-center">
+            <h2 class="text-3xl font-bold text-green-700">Working Hours</h2>
+
+            <div class="mt-6 text-lg text-gray-700">
+                <p>🕘 Monday – Saturday : 9:00 AM – 8:00 PM</p>
+                <p class="mt-2">🚑 Emergency : 24×7 Available</p>
+            </div>
+        </section>
+
+        <!-- ===== Call to Action ===== -->
+        <section class="bg-green-200 py-10 text-center text-green-800">
+            <h2 class="text-2xl font-semibold mb-4">
+                Need medical assistance?
+            </h2>
+            <a href="bookAppointment.html"
+                class="inline-block bg-green-800 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white hover:text-green-700 transition">
+                Book Appointment
+            </a>
+        </section>
+
+
+        <section class="max-w-7xl mx-auto px-6 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 rounded-2xl overflow-hidden shadow-xl">
+
+                <!-- LEFT SIDE -->
+                <div class="bg-gradient-to-br from-slate-900 to-teal-900 text-white flex flex-col items-center justify-center py-20 px-6">
+                
+                <!-- Icons -->
+                <div class="flex gap-6 mb-6 text-teal-300 text-3xl">
+                    <span>✉️</span>
+                    <span>@</span>
+                    <span>📞</span>
+                    <span>💬</span>
+                    <span>🌐</span>
+                    <span>📍</span>
+                </div>
+
+                <h2 class="text-4xl font-bold tracking-wide">Contact Us</h2>
+                <p class="mt-4 text-teal-200 text-center max-w-md">
+                    We are here to help you 24×7. Reach us anytime for medical assistance or queries.
+                </p>
+                </div>
+
+                <!-- RIGHT SIDE -->
+                <div class="bg-slate-700 text-white flex flex-col items-center justify-center px-6 py-16 text-center">
+
+                <!-- Icon -->
+                <div class="bg-white text-slate-700 p-4 rounded-xl mb-6 text-2xl">
+                    👤
+                </div>
+
+                <!-- Address -->
+                <p class="text-lg font-semibold leading-relaxed">
+                    NH-57, Vijay Chhapra, Muzaffarpur,<br>
+                    Bihar, India, Pin Code 842004
+                </p>
+
+                <!-- Email -->
+                <p class="mt-6 text-lg">
+                    <span class="font-semibold">Email :</span>
+                    <a href="mailto:info@titaniumhospital.in" class="text-blue-400 hover:underline">
+                    info@titaniumhospital.in
+                    </a>
+                </p>
+
+                <!-- Phone -->
+                <p class="mt-2 text-lg">
+                    <span class="font-semibold">Phone No :</span>
+                    <a href="tel:+917061154004" class="text-blue-400 hover:underline">
+                    +91-7061154004
+                    </a>
+                </p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="bg-gray-100 py-16">
+            <div class="max-w-3xl mx-auto px-6 bg-white p-8 rounded-2xl shadow-lg">
+
+                <h2 class="text-3xl font-bold text-center mb-8 text-green-700">
+                Send Us a Message
+                </h2>
+
+                <form class="space-y-6" action="" method="post">
+                <input type="text" placeholder="Your Name" name="name"
+                    class="w-full border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+
+                <input type="email" placeholder="Your Email" name="email"
+                    class="w-full border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+
+                <input type="text" placeholder="Phone Number" name="phone no"
+                    class="w-full border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+
+                <textarea rows="4" placeholder="Your Message" name="msg"
+                    class="w-full border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"></textarea>
+
+                <button class="w-full bg-green-700 text-white py-3 rounded-lg font-semibold hover:bg-green-800 transition" name="send">
+                    Submit Message
+                </button>
+                </form>
+
+            </div>
+        </section>
+
+
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
+
+<!-- <?php
+
+            //Import PHPMailer classes into the global namespace
+        //These must be at the top of your script, not inside a function
+        use PHPMailer\PHPMailer\PHPMailer;
+        use PHPMailer\PHPMailer\SMTP;
+        use PHPMailer\PHPMailer\Exception;
+
+    if(isset($_POST['send']))
+    {
+        $name = $_POST['name'];
+        $name = $_POST['email'];
+        $name = $_POST['phone no'];
+        $name = $_POST['msg'];
+
+
+
+    //Load Composer's autoloader (created by composer, not included with PHPMailer)
+    require 'PHPMailer\PHPMailer.php';
+    require 'PHPMailer\SMTP.php';
+    require 'PHPMailer\Exception.php';
+
+    //Create an instance; passing `true` enables exceptions
+    $mail = new PHPMailer(true);
+
+try {
+    //Server settings
+    $mail->isSMTP();                                            //Send using SMTP
+    $mail->Host       = 'smtp.gmail.com';                     //Set the SMTP server to send through
+    $mail->SMTPAuth   = true;                                   //Enable SMTP authentication
+    $mail->Username   = 'atulvardhane128@gmail.com';                     //SMTP username
+    $mail->Password   = 'secret';                               //SMTP password
+    $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;            //Enable implicit TLS encryption
+    $mail->Port       = 465;                                    //TCP port to connect to; use 587 if you have set `SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS`
+
+    //Recipients
+    $mail->setFrom('atulvardhane128@gmail.com', 'contact us');
+    $mail->addAddress('atulpandit1280@gmailcom', 'hospital');     //Add a recipient
+
+   
+    //Content
+    $mail->isHTML(true);                                  //Set email format to HTML
+    $mail->Subject = 'test contant form';
+    $mail->Body    = "Sender Name - $name <br> Sender Email - $email <br> massage - $msg";
+
+    $mail->send();
+    echo 'Message has been sent';
+} catch (Exception $e) {
+    echo "Message could not be sent. Mailer Error: {$mail->ErrorInfo}";
+}
+
+
+    }
+
+?> -->
